@@ -2,13 +2,28 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { useSiteContent } from "@/services/site";
 
+const PRELOADER_SESSION_KEY = "paras-portfolio-preloader-shown";
+
 export function PortfolioPreloader() {
   const { hero } = useSiteContent();
   const reduceMotion = useReducedMotion();
   const [leaving, setLeaving] = useState(false);
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(PRELOADER_SESSION_KEY) === "true") return;
+      window.sessionStorage.setItem(PRELOADER_SESSION_KEY, "true");
+    } catch {
+      // Keep the initial-load preloader available if session storage is blocked.
+    }
+
+    setVisible(true);
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+
     const leaveDelay = reduceMotion ? 120 : 1050;
     const leaveTimer = window.setTimeout(() => setLeaving(true), leaveDelay);
     const hideTimer = window.setTimeout(() => {
@@ -19,7 +34,7 @@ export function PortfolioPreloader() {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(hideTimer);
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, visible]);
 
   if (!visible) return null;
 
