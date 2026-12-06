@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } 
 import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
+import { SiteLink } from "@/components/portfolio/SiteLink";
 import { useSiteContent } from "@/services/site";
 
 const reveal = {
@@ -27,14 +28,13 @@ function MagneticLink({ children, href, external = false }: { children: ReactNod
   return (
     <motion.div style={{ x: springX, y: springY }} onMouseLeave={() => { x.set(0); y.set(0); }}>
       <Button asChild variant="hero">
-        <a
+        <SiteLink
           href={href}
           onMouseMove={handleMove}
-          target={external ? "_blank" : undefined}
-          rel={external ? "noreferrer" : undefined}
+          {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
         >
           {children}
-        </a>
+        </SiteLink>
       </Button>
     </motion.div>
   );

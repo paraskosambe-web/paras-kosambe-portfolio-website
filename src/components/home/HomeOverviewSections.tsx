@@ -5,6 +5,7 @@ import { useState } from "react";
 import { PortfolioCard } from "@/components/portfolio/PortfolioCard";
 import { ExperienceDetailDialog } from "@/components/collections/ExperienceDetailDialog";
 import { SectionOverview } from "@/components/portfolio/SectionOverview";
+import { SiteLink } from "@/components/portfolio/SiteLink";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "@/services/site";
 import type { ExperienceItem, OverviewCollection } from "@/types/site";
@@ -54,7 +55,7 @@ export function HomeOverviewSections() {
               <span>{content.about.currentlyLabel}</span>
               <ol>{content.about.currently.map((item, index) => <motion.li key={item} initial={reduceMotion ? false : { opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.4 }} transition={{ duration: 0.45, delay: index * 0.08 }}><b>0{index + 1}</b>{item}</motion.li>)}</ol>
             </div>
-            <Button asChild variant="hero"><a href={content.about.action.href}>{content.about.action.label}<ArrowUpRight /></a></Button>
+            <Button asChild variant="hero"><SiteLink href={content.about.action.href}>{content.about.action.label}<ArrowUpRight /></SiteLink></Button>
           </div>
         </div>
       </SectionOverview>
@@ -87,7 +88,7 @@ export function HomeOverviewSections() {
         <motion.div className="resume-strip" initial={reduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.3 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
           <div><span>{content.resume.updatedLabel}</span><strong>{content.resume.updated}</strong></div>
           <div className="resume-actions">
-            <Button asChild variant="hero"><a href={content.resume.viewAction.href}>{content.resume.viewAction.label}<ArrowRight /></a></Button>
+            <Button asChild variant="hero"><SiteLink href={content.resume.viewAction.href}>{content.resume.viewAction.label}<ArrowRight /></SiteLink></Button>
             <Button asChild variant="hero"><a href={content.resume.downloadAction.href} download>{content.resume.downloadAction.label}<ArrowDownToLine /></a></Button>
           </div>
         </motion.div>
@@ -100,7 +101,7 @@ export function HomeOverviewSections() {
       <SectionOverview sectionName={content.contact.sectionName} index={content.contact.index} title={content.contact.title} tone="grid" layout="compact" className="contact-overview">
         <motion.div className="contact-cta" initial={reduceMotion ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.3 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
           <p>{content.contact.intro}</p>
-          <Button asChild variant="hero"><a href={content.contact.action.href}>{content.contact.action.label}<ArrowUpRight /></a></Button>
+          <Button asChild variant="hero"><SiteLink href={content.contact.action.href}>{content.contact.action.label}<ArrowUpRight /></SiteLink></Button>
         </motion.div>
       </SectionOverview>
     </>

@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 
+import { SiteLink } from "@/components/portfolio/SiteLink";
 import type { LinkContent, PortfolioItem } from "@/types/site";
 
 function getCardImageUrl(imageUrl: string) {
@@ -90,9 +91,9 @@ export function PortfolioCard({ item, visual, compact = false, details = [], sec
         {expandableTags && item.tags.length > 3 ? <button className="portfolio-card-expand-tags" type="button" aria-expanded={tagsExpanded} onClick={() => setTagsExpanded((expanded) => !expanded)}>
           {tagsExpanded ? expandableTags.collapseLabel : expandableTags.expandLabel}<ChevronDown className={tagsExpanded ? "is-expanded" : ""} aria-hidden="true" />
         </button> : null}
-        {item.action ? <a className="portfolio-card-action" href={item.action.href} onClick={(event) => { event.stopPropagation(); if (onActionClick) { event.preventDefault(); onActionClick(); } }}>
+        {item.action ? <SiteLink className="portfolio-card-action" href={item.action.href} onClick={(event) => { event.stopPropagation(); if (onActionClick) { event.preventDefault(); onActionClick(); } }}>
           {item.action.label}<ArrowUpRight aria-hidden="true" />
-        </a> : null}
+        </SiteLink> : null}
       </div>
     </motion.article>
   );

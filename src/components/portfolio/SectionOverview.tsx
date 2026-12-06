@@ -3,6 +3,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useRef } from "react";
 import type { ReactNode } from "react";
 
+import { SiteLink } from "@/components/portfolio/SiteLink";
+
 export type SectionTone = "ink" | "charcoal" | "grid" | "ruled" | "offset";
 export type SectionLayout = "standard" | "split" | "right" | "compact";
 
@@ -72,7 +74,7 @@ export function SectionOverview({ sectionName, index, title, intro, action, tone
         </header>
         <div className="overview-content">{children}</div>
         {action ? (
-          <a className="overview-action" href={action.href}>{action.label}<ArrowRight aria-hidden="true" /></a>
+          <SiteLink className="overview-action" href={action.href}>{action.label}<ArrowRight aria-hidden="true" /></SiteLink>
         ) : null}
       </div>
     </section>
