@@ -2448,35 +2448,14 @@
 }
 
 .experience-detail-description {
-  display: flex;
-  flex-direction: column;
-  gap: .75rem;
+  margin: 0;
   color: var(--color-muted-foreground);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
   line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-.experience-detail-description p {
-  margin: 0;
   white-space: pre-wrap;
-}
-
-.experience-detail-description h4 {
-  margin: .25rem 0 0;
-  color: var(--color-foreground);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.experience-detail-description ul {
-  margin: 0;
-  padding-left: 1.25rem;
-  list-style: disc;
-}
-
-.experience-detail-description li + li {
-  margin-top: .4rem;
+  overflow-wrap: anywhere;
 }
 
 .experience-detail-links {
