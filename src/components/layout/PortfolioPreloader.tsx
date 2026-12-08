@@ -11,6 +11,18 @@ export function PortfolioPreloader() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (window.location.pathname !== "/") return;
+
+    const cameFromThisSite = (() => {
+      if (!document.referrer) return false;
+      try {
+        return new URL(document.referrer).origin === window.location.origin;
+      } catch {
+        return false;
+      }
+    })();
+    if (cameFromThisSite) return;
+
     try {
       if (window.sessionStorage.getItem(PRELOADER_SESSION_KEY) === "true") return;
       window.sessionStorage.setItem(PRELOADER_SESSION_KEY, "true");
