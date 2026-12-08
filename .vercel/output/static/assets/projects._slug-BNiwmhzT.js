@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-BkSabwWG.js";import{t}from"./ProjectDetail-C61MPw9p.js";import{t as n}from"./index-BpP5s8LE.js";var r=e();function i(){let e=n.useLoaderData();return(0,r.jsx)(t,{project:e})}export{i as component};
