@@ -2,6 +2,15 @@ import { ExternalLink, Github } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { ExperienceItem } from "@/types/site";
 
+function formatExperienceOverview(text: string) {
+  return text
+    .replace(/\\(?:\r\n|\r|\n)/g, "\n")
+    .replace(/\\n/g, "\n")
+    .replace(/[ \t]+(?=\p{Extended_Pictographic})/gu, "\n")
+    .replace(/[ \t]*•[ \t]*/g, "\n• ")
+    .trim();
+}
+
 export function ExperienceDetailDialog({ selected, onOpenChange, responsibilitiesLabel, technologiesLabel }: {
   selected: ExperienceItem | null;
   onOpenChange: (open: boolean) => void;
@@ -14,6 +23,7 @@ export function ExperienceDetailDialog({ selected, onOpenChange, responsibilitie
     { label: "Dates", value: selected.dateRange },
     { label: "Location", value: selected.location },
   ].filter((fact) => fact.value.trim()) : [];
+  const overview = selected ? formatExperienceOverview(selected.description) : "";
 
   return <Dialog open={selected !== null} onOpenChange={onOpenChange}>
     <DialogContent className="record-dialog experience-detail-dialog" overlayClassName="experience-detail-overlay">
@@ -25,7 +35,7 @@ export function ExperienceDetailDialog({ selected, onOpenChange, responsibilitie
         </DialogHeader>
         <div className="experience-detail-scroll">
           {facts.length > 0 ? <dl className="experience-detail-facts">{facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl> : null}
-          {selected.description ? <section className="experience-detail-section"><h3>Overview</h3><p className="experience-detail-description">{selected.description}</p></section> : null}
+          {overview ? <section className="experience-detail-section"><h3>Overview</h3><p className="experience-detail-description">{overview}</p></section> : null}
           {selected.linkUrl || selected.githubUrl ? <section className="experience-detail-section">
             <h3>Links</h3><div className="experience-detail-links">
               {selected.linkUrl ? <a href={selected.linkUrl} target="_blank" rel="noreferrer"><span className="experience-link-icon"><ExternalLink aria-hidden="true" /></span><span><strong>Certificate</strong><small>Open certificate</small></span><ExternalLink className="experience-link-arrow" aria-hidden="true" /></a> : null}
