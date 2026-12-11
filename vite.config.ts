@@ -14,7 +14,6 @@ export default defineConfig({
     rolldownConfig: {
       platform: "node",
     },
-    noExternals: ["tslib"],
   },
   vite: {
     server: {
