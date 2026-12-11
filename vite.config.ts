@@ -9,6 +9,11 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 export default defineConfig({
   nitro: {
     preset: "vercel",
+    // Vercel runs this server bundle on Node. Tell Rolldown so CommonJS
+    // interop (including tslib's synthetic default export) matches Node.
+    rolldownConfig: {
+      platform: "node",
+    },
     noExternals: ["tslib"],
   },
   vite: {
