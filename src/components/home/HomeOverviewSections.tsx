@@ -69,7 +69,7 @@ export function HomeOverviewSections() {
       </SectionOverview>
 
       <SectionOverview sectionName={content.projects.sectionName} index={content.projects.index} title={content.projects.title} intro={content.projects.intro} action={content.projects.action} tone="charcoal" layout="standard">
-        <CardCollection collection={content.projects} />
+        <CardCollection collection={content.projects} className="home-projects-grid" />
       </SectionOverview>
 
       <SectionOverview sectionName={content.experience.sectionName} index={content.experience.index} title={content.experience.title} intro={content.experience.intro} action={content.experience.action} tone="ruled" layout="split">
