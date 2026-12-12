@@ -1959,8 +1959,9 @@
   letter-spacing: .07em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition: opacity 260ms ease, color 180ms ease, background 180ms ease, transform 260ms ease, box-shadow 180ms ease;
 }
+.paras-ai-launcher.is-pending { visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(8px); }
 .paras-ai-launcher:hover { color: var(--color-foreground); background: var(--color-background); transform: translateY(-2px); box-shadow: 0 14px 42px rgb(0 0 0 / 50%); }
 .paras-ai-launcher:focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
 .paras-ai-launcher-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--color-background); color: var(--color-foreground); transition: color 180ms ease, background 180ms ease; }

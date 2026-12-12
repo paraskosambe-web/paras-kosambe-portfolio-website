@@ -204,6 +204,7 @@ function readConversations(): Conversation[] {
 
 export function ParasAI() {
   const [open, setOpen] = useState(false);
+  const [launcherReady, setLauncherReady] = useState(false);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeId, setActiveId] = useState("");
   const [question, setQuestion] = useState("");
@@ -217,6 +218,16 @@ export function ParasAI() {
   const conversationRef = useRef<HTMLDivElement>(null);
   const active = conversations.find((item) => item.id === activeId);
   const messages = useMemo(() => active?.messages ?? [], [active?.messages]);
+
+  useEffect(() => {
+    const showLauncher = () => setLauncherReady(true);
+    if (document.documentElement.dataset.portfolioPreloader === "finished") {
+      showLauncher();
+      return;
+    }
+    window.addEventListener("portfolio-preloader-finished", showLauncher);
+    return () => window.removeEventListener("portfolio-preloader-finished", showLauncher);
+  }, []);
 
   useEffect(() => {
     const saved = readConversations();
@@ -661,7 +672,7 @@ export function ParasAI() {
       )}
       <button
         type="button"
-        className={`paras-ai-launcher${open ? " is-open" : ""}`}
+        className={`paras-ai-launcher${open ? " is-open" : ""}${launcherReady ? " is-ready" : " is-pending"}`}
         onClick={() => setOpen((previous) => !previous)}
         aria-expanded={open}
         aria-controls="paras-ai-panel"

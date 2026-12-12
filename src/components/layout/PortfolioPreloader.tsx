@@ -1,17 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { useSiteContent } from "@/services/site";
 
 const PRELOADER_SESSION_KEY = "paras-portfolio-preloader-shown";
+
+function signalPreloaderFinished() {
+  document.documentElement.dataset.portfolioPreloader = "finished";
+  window.dispatchEvent(new Event("portfolio-preloader-finished"));
+}
 
 export function PortfolioPreloader() {
   const { hero } = useSiteContent();
   const reduceMotion = useReducedMotion();
   const [leaving, setLeaving] = useState(false);
   const [visible, setVisible] = useState(false);
+  const preloaderStarted = useRef(false);
 
   useEffect(() => {
-    if (window.location.pathname !== "/") return;
+    if (window.location.pathname !== "/") {
+      signalPreloaderFinished();
+      return;
+    }
 
     const cameFromThisSite = (() => {
       if (!document.referrer) return false;
@@ -21,15 +30,24 @@ export function PortfolioPreloader() {
         return false;
       }
     })();
-    if (cameFromThisSite) return;
+    if (cameFromThisSite) {
+      signalPreloaderFinished();
+      return;
+    }
 
     try {
-      if (window.sessionStorage.getItem(PRELOADER_SESSION_KEY) === "true") return;
+      if (window.sessionStorage.getItem(PRELOADER_SESSION_KEY) === "true") {
+        if (preloaderStarted.current) return;
+        signalPreloaderFinished();
+        return;
+      }
       window.sessionStorage.setItem(PRELOADER_SESSION_KEY, "true");
     } catch {
       // Keep the initial-load preloader available if session storage is blocked.
     }
 
+    document.documentElement.dataset.portfolioPreloader = "pending";
+    preloaderStarted.current = true;
     setVisible(true);
   }, []);
 
@@ -40,7 +58,7 @@ export function PortfolioPreloader() {
     const leaveTimer = window.setTimeout(() => setLeaving(true), leaveDelay);
     const hideTimer = window.setTimeout(() => {
       setVisible(false);
-      window.dispatchEvent(new Event("portfolio-preloader-finished"));
+      signalPreloaderFinished();
     }, leaveDelay + (reduceMotion ? 20 : 460));
     return () => {
       window.clearTimeout(leaveTimer);
